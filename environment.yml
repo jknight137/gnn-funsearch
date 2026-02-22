@@ -1,0 +1,27 @@
+# OMEGA-C Environment
+# Create with: conda env create -f environment.yml
+# Activate with: conda activate omega_c
+# Update existing: conda env update -f environment.yml --prune
+
+name: omega_c
+channels:
+  - pytorch
+  - pyg
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pytorch>=2.0
+  - cpuonly # No GPU needed! Remove this line if you have CUDA
+  - pyg::pytorch-cluster
+  - pyg::pytorch-sparse
+  - pyg::pytorch-scatter
+  - pyg::pyg
+  - pandas
+  - numpy
+  - scikit-learn
+  - matplotlib>=3.8
+  - seaborn>=0.13
+  - pip
+  - pip:
+      - requests # For Ollama API

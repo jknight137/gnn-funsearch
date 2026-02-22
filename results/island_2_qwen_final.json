@@ -1,0 +1,355 @@
+{
+  "island_id": 2,
+  "model_name": "qwen2.5-coder:7b-instruct",
+  "seed": 42,
+  "final_generation": 30,
+  "total_evaluations": 308,
+  "best_score": 0.9017668623045069,
+  "best_generation": 13,
+  "best_code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 15: Attention-weighted combination with Hadamard and gated features, enhanced for multi-scale interactions and improved feature ratios.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = x_i / (x_j + 1e-8)  # Avoid division by zero\n    hadamard = x_j * x_i\n    msg = torch.tanh(diff + hadamard + ratio)\n    \n    if edge_attr is not None:\n        msg = msg * edge_attr.view(-1, 1)\n    \n    attention = torch.sigmoid(hadamard * edge_attr)\n    gate = torch.sigmoid(x_i * hadamard * ratio)\n    \n    return attention * gate * msg",
+  "top_10": [
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 15: Attention-weighted combination with Hadamard and gated features, enhanced for multi-scale interactions and improved feature ratios.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = x_i / (x_j + 1e-8)  # Avoid division by zero\n    hadamard = x_j * x_i\n    msg = torch.tanh(diff + hadamard + ratio)\n    \n    if edge_attr is not None:\n        msg = msg * edge_attr.view(-1, 1)\n    \n    attention = torch.sigmoid(hadamard * edge_attr)\n    gate = torch.sigmoid(x_i * hadamard * ratio)\n    \n    return attention * gate * msg",
+      "score": 0.9017668623045069,
+      "generation": 13,
+      "parent_score": 0.8681417716571064,
+      "is_seed": false,
+      "metadata": {
+        "generation": 130,
+        "parent_score": 0.8681417716571064,
+        "attempt": 1,
+        "timestamp": "2026-02-05T12:40:20.345886"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved attention-weighted combination with Hadamard and gated features, enhanced for multi-scale interactions and improved feature ratios.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = (x_j + x_i) / (x_j + x_i + 1e-8)\n    hadamard = x_j * x_i\n    attention = torch.sigmoid(diff * edge_attr.view(-1, 1))\n    gate = torch.sigmoid(x_i)\n    msg = (ratio + hadamard) * attention * gate\n    \n    # Add non-linear combination with tanh and relu\n    tanh_msg = torch.tanh(msg)\n    relu_msg = F.relu(tanh_msg)\n    \n    # Add edge weight modulation\n    if edge_attr is not None:\n        edge_weight_modulation = torch.clamp(edge_attr.view(-1, 1), min=0.5, max=2.0)\n        msg *= edge_weight_modulation\n    \n    return relu_msg",
+      "score": 0.8987481227827034,
+      "generation": 18,
+      "parent_score": 0.8741964630557845,
+      "is_seed": false,
+      "metadata": {
+        "generation": 172,
+        "parent_score": 0.8741964630557845,
+        "attempt": 1,
+        "timestamp": "2026-02-05T12:58:31.977397"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved attention-weighted combination with Hadamard and gated features, enhanced for multi-scale interactions.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = (x_j + x_i) / (x_j + x_i + 1e-8)\n    hadamard = x_j * x_i\n    attention = torch.sigmoid(diff * edge_attr.view(-1, 1))\n    gate = torch.sigmoid(x_i)\n    msg = (ratio + hadamard) * attention * gate\n    \n    # Add non-linear combination with tanh and relu\n    tanh_msg = torch.tanh(msg)\n    relu_msg = F.relu(tanh_msg)\n    \n    # Add edge weight modulation\n    if edge_attr is not None:\n        edge_weight_modulation = torch.clamp(edge_attr.view(-1, 1), min=0.5, max=2.0)\n        msg *= edge_weight_modulation\n    \n    return relu_msg",
+      "score": 0.8987481227827034,
+      "generation": 18,
+      "parent_score": 0.8741964630557845,
+      "is_seed": false,
+      "metadata": {
+        "generation": 173,
+        "parent_score": 0.8741964630557845,
+        "attempt": 1,
+        "timestamp": "2026-02-05T12:58:57.123095"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved attention-weighted combination with feature ratios, Hadamard product, gated features, and edge weight modulation.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = (x_j + x_i) / (x_j + x_i + 1e-8)\n    hadamard = x_j * x_i\n    attention = torch.sigmoid(diff * edge_attr.view(-1, 1))\n    gate = torch.sigmoid(x_i)\n    msg = (ratio + hadamard) * attention * gate\n    \n    # Add non-linear combination with tanh and relu\n    tanh_msg = torch.tanh(msg)\n    relu_msg = F.relu(tanh_msg)\n    \n    # Add edge weight modulation\n    if edge_attr is not None:\n        edge_weight_modulation = torch.clamp(edge_attr.view(-1, 1), min=0.5, max=2.0)\n        msg *= edge_weight_modulation\n    \n    return relu_msg",
+      "score": 0.8987481227827034,
+      "generation": 18,
+      "parent_score": 0.8741964630557845,
+      "is_seed": false,
+      "metadata": {
+        "generation": 178,
+        "parent_score": 0.8741964630557845,
+        "attempt": 1,
+        "timestamp": "2026-02-05T13:01:05.919998"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved attention-weighted combination with feature ratios, Hadamard product, gated features, and enhanced edge weight modulation.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = (x_j + x_i) / (x_j + x_i + 1e-8)\n    hadamard = x_j * x_i\n    attention = torch.sigmoid(diff * edge_attr.view(-1, 1))\n    gate = torch.sigmoid(x_i)\n    msg = (ratio + hadamard) * attention * gate\n    \n    # Add non-linear combination with tanh and relu\n    tanh_msg = torch.tanh(msg)\n    relu_msg = F.relu(tanh_msg)\n    \n    # Enhanced edge weight modulation\n    if edge_attr is not None:\n        edge_weight_modulation = (edge_attr.view(-1, 1) + 1.0) * 0.5\n        msg *= edge_weight_modulation\n    \n    return relu_msg",
+      "score": 0.8987481227827034,
+      "generation": 18,
+      "parent_score": 0.8741964630557845,
+      "is_seed": false,
+      "metadata": {
+        "generation": 180,
+        "parent_score": 0.8741964630557845,
+        "attempt": 1,
+        "timestamp": "2026-02-05T13:01:57.302302"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 14: Attention-weighted combination with Hadamard and gated features, improved for multi-scale interactions.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    attention = torch.sigmoid(-diff) * (x_j * x_i)\n    gated = torch.sigmoid(x_i) * x_j\n    msg = (gated * attention + x_i * (1 - attention)) * edge_attr.view(-1, 1) if edge_attr is not None else gated * attention + x_i * (1 - attention)\n    return msg",
+      "score": 0.8980484062664632,
+      "generation": 12,
+      "parent_score": 0.8662739002519056,
+      "is_seed": false,
+      "metadata": {
+        "generation": 113,
+        "parent_score": 0.8662739002519056,
+        "attempt": 1,
+        "timestamp": "2026-02-05T12:33:17.725106"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved attention-weighted combination with Hadamard and gated features, enhanced for multi-scale interactions.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = x_i / (x_j + 1e-8)  # Avoid division by zero\n    hadamard = x_j * x_i\n    msg = torch.tanh(diff + hadamard + ratio)\n    if edge_attr is not None:\n        msg = msg * edge_attr.view(-1, 1)\n    attention = torch.sigmoid(hadamard * edge_attr)\n    gate = torch.sigmoid(x_i * hadamard)\n    scale = torch.relu(edge_attr)\n    return (attention * gate * msg) * scale",
+      "score": 0.893680353427349,
+      "generation": 13,
+      "parent_score": 0.8681417716571064,
+      "is_seed": false,
+      "metadata": {
+        "generation": 125,
+        "parent_score": 0.8681417716571064,
+        "attempt": 1,
+        "timestamp": "2026-02-05T12:38:14.561833"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 15: Enhanced attention-weighted combination with feature ratios, Hadamard product, gated features, and edge weight modulation.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = x_i / (x_j + 1e-8)  # Avoid division by zero\n    hadamard = x_j * x_i\n    msg = torch.tanh(diff + hadamard + ratio)\n    if edge_attr is not None:\n        msg = msg * edge_attr.view(-1, 1)\n    attention = torch.sigmoid(hadamard * edge_attr)\n    gate = torch.sigmoid(x_i * hadamard)\n    scaled_msg = msg * edge_attr.view(-1, 1)\n    return attention * gate * scaled_msg",
+      "score": 0.8903789866461982,
+      "generation": 13,
+      "parent_score": 0.8681417716571064,
+      "is_seed": false,
+      "metadata": {
+        "generation": 128,
+        "parent_score": 0.8681417716571064,
+        "attempt": 1,
+        "timestamp": "2026-02-05T12:39:30.063705"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 18: Enhanced attention-weighted combination with Hadamard and gated features, improved for multi-scale interactions and adaptive normalization.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = torch.clamp(x_j / (x_i + 1e-8), max=10)  # Avoid division by zero\n    edge_attr = torch.relu(edge_attr.view(-1, 1)) + 1  # Modulate edge attributes\n    attention = torch.sigmoid(diff * edge_attr)\n    gated_x_j = torch.sigmoid(x_i) * x_j\n    normed_ratio = ratio * (torch.tanh(edge_attr) + 1)\n    msg = torch.tanh(attention * (normed_ratio * gated_x_j + x_i)) + (gated_x_j * x_i)\n    return msg",
+      "score": 0.8891269852573194,
+      "generation": 22,
+      "parent_score": 0.8822254602689897,
+      "is_seed": false,
+      "metadata": {
+        "generation": 219,
+        "parent_score": 0.8822254602689897,
+        "attempt": 1,
+        "timestamp": "2026-02-05T13:19:51.153274"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 18: Enhanced attention-weighted combination with Hadamard and gated features, improved for multi-scale interactions and adaptive normalization.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    ratio = torch.clamp(x_j / (x_i + 1e-8), max=10)  # Avoid division by zero\n    attention = torch.sigmoid(diff * edge_attr.view(-1, 1))\n    gated_x_j = torch.sigmoid(x_i) * x_j\n    normed_ratio = ratio * (torch.tanh(edge_attr.view(-1, 1)) + 1)\n    msg = torch.tanh(attention * (normed_ratio * gated_x_j + x_i)) + (gated_x_j * x_i)\n    return msg * attention * edge_attr.view(-1, 1)  # Modulate message with edge weight",
+      "score": 0.8853078509718538,
+      "generation": 22,
+      "parent_score": 0.8822254602689897,
+      "is_seed": false,
+      "metadata": {
+        "generation": 212,
+        "parent_score": 0.8822254602689897,
+        "attempt": 1,
+        "timestamp": "2026-02-05T13:16:36.033785"
+      }
+    }
+  ],
+  "history": [
+    {
+      "generation": 1,
+      "best_score": 0.8764903645268842,
+      "avg_score": 0.6883474347889166,
+      "population_size": 18,
+      "eval_count": 18
+    },
+    {
+      "generation": 2,
+      "best_score": 0.8764903645268842,
+      "avg_score": 0.8300970524291411,
+      "population_size": 20,
+      "eval_count": 28
+    },
+    {
+      "generation": 3,
+      "best_score": 0.8764903645268842,
+      "avg_score": 0.8507782054232335,
+      "population_size": 20,
+      "eval_count": 38
+    },
+    {
+      "generation": 4,
+      "best_score": 0.8764903645268842,
+      "avg_score": 0.8523118240972716,
+      "population_size": 20,
+      "eval_count": 48
+    },
+    {
+      "generation": 5,
+      "best_score": 0.8764903645268842,
+      "avg_score": 0.8542812856145339,
+      "population_size": 20,
+      "eval_count": 58
+    },
+    {
+      "generation": 6,
+      "best_score": 0.8764903645268842,
+      "avg_score": 0.8555097170232348,
+      "population_size": 20,
+      "eval_count": 68
+    },
+    {
+      "generation": 7,
+      "best_score": 0.8838042349297025,
+      "avg_score": 0.8613793611224316,
+      "population_size": 20,
+      "eval_count": 78
+    },
+    {
+      "generation": 8,
+      "best_score": 0.8838042349297025,
+      "avg_score": 0.8663803189426446,
+      "population_size": 20,
+      "eval_count": 88
+    },
+    {
+      "generation": 9,
+      "best_score": 0.8838042349297025,
+      "avg_score": 0.8680798714894905,
+      "population_size": 20,
+      "eval_count": 98
+    },
+    {
+      "generation": 10,
+      "best_score": 0.8838042349297025,
+      "avg_score": 0.8680798714894905,
+      "population_size": 20,
+      "eval_count": 108
+    },
+    {
+      "generation": 11,
+      "best_score": 0.8838042349297025,
+      "avg_score": 0.8690697234170562,
+      "population_size": 20,
+      "eval_count": 118
+    },
+    {
+      "generation": 12,
+      "best_score": 0.8980484062664632,
+      "avg_score": 0.8715575764043034,
+      "population_size": 20,
+      "eval_count": 128
+    },
+    {
+      "generation": 13,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8779973219604165,
+      "population_size": 20,
+      "eval_count": 138
+    },
+    {
+      "generation": 14,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8796127599703689,
+      "population_size": 20,
+      "eval_count": 148
+    },
+    {
+      "generation": 15,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8807423379462319,
+      "population_size": 20,
+      "eval_count": 158
+    },
+    {
+      "generation": 16,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8811068991262216,
+      "population_size": 20,
+      "eval_count": 168
+    },
+    {
+      "generation": 17,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8812227255594257,
+      "population_size": 20,
+      "eval_count": 178
+    },
+    {
+      "generation": 18,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8865432907116396,
+      "population_size": 20,
+      "eval_count": 188
+    },
+    {
+      "generation": 19,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8886753705063072,
+      "population_size": 20,
+      "eval_count": 198
+    },
+    {
+      "generation": 20,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8886753705063072,
+      "population_size": 20,
+      "eval_count": 208
+    },
+    {
+      "generation": 21,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8886753705063072,
+      "population_size": 20,
+      "eval_count": 218
+    },
+    {
+      "generation": 22,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8891745662908669,
+      "population_size": 20,
+      "eval_count": 228
+    },
+    {
+      "generation": 23,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8896825389566976,
+      "population_size": 20,
+      "eval_count": 238
+    },
+    {
+      "generation": 24,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8896825389566976,
+      "population_size": 20,
+      "eval_count": 248
+    },
+    {
+      "generation": 25,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8896825389566976,
+      "population_size": 20,
+      "eval_count": 258
+    },
+    {
+      "generation": 26,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8896825389566976,
+      "population_size": 20,
+      "eval_count": 268
+    },
+    {
+      "generation": 27,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8896825389566976,
+      "population_size": 20,
+      "eval_count": 278
+    },
+    {
+      "generation": 28,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8896825389566976,
+      "population_size": 20,
+      "eval_count": 288
+    },
+    {
+      "generation": 29,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8896825389566976,
+      "population_size": 20,
+      "eval_count": 298
+    },
+    {
+      "generation": 30,
+      "best_score": 0.9017668623045069,
+      "avg_score": 0.8896825389566976,
+      "population_size": 20,
+      "eval_count": 308
+    }
+  ],
+  "timestamp": "2026-02-05T13:49:00.413843"
+}

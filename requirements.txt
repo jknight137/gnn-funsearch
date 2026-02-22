@@ -1,0 +1,15 @@
+# OMEGA-C Requirements (pip-only alternative)
+# Install with: pip install -r requirements.txt
+#
+# NOTE: For PyTorch Geometric, you may need to install PyTorch first,
+# then install PyG with the matching version. See:
+# https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html
+
+torch>=2.0
+torch-geometric>=2.3
+pandas>=1.5
+numpy>=1.21
+scikit-learn>=1.0
+matplotlib>=3.8
+seaborn>=0.13
+requests  # For Ollama API calls

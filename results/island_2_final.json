@@ -1,0 +1,148 @@
+{
+  "island_id": 2,
+  "final_generation": 5,
+  "total_evaluations": 23,
+  "best_score": 0.865817308770234,
+  "best_generation": 0,
+  "best_code": "def message_function_v4_difference(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 4: Emphasize differences between nodes.\"\"\"\n    diff = x_j - x_i\n    if edge_attr is not None:\n        return diff * edge_attr.view(-1, 1)\n    return diff\n",
+  "top_10": [
+    {
+      "code": "def message_function_v4_difference(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 4: Emphasize differences between nodes.\"\"\"\n    diff = x_j - x_i\n    if edge_attr is not None:\n        return diff * edge_attr.view(-1, 1)\n    return diff\n",
+      "score": 0.865817308770234,
+      "generation": 0,
+      "parent_score": null,
+      "is_seed": true,
+      "function_name": "message_function_v4_difference"
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 9: Attention-weighted sum with differences.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    if edge_attr is not None:\n        diff = diff * edge_attr.view(-1, 1)\n    \n    attention = torch.sigmoid(diff)\n    msg = (x_j + x_i) * attention\n    return msg",
+      "score": 0.8615940171286477,
+      "generation": 1,
+      "parent_score": 0.8397746047956396,
+      "is_seed": false,
+      "metadata": {
+        "generation": 1,
+        "parent_score": 0.8397746047956396,
+        "attempt": 2,
+        "timestamp": "2026-02-05T11:44:21.696677"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 9: Feature differences and edge weight modulation.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    if edge_attr is not None:\n        modulated_diff = diff * edge_attr.view(-1, 1)\n        msg = torch.maximum(modulated_diff, x_i + x_j)\n    else:\n        msg = torch.maximum(diff, x_i + x_j)\n    return msg",
+      "score": 0.8438522546913919,
+      "generation": 1,
+      "parent_score": 0.8397746047956396,
+      "is_seed": false,
+      "metadata": {
+        "generation": 2,
+        "parent_score": 0.8397746047956396,
+        "attempt": 1,
+        "timestamp": "2026-02-05T11:44:42.150454"
+      }
+    },
+    {
+      "code": "def message_function_v8_hadamard(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 8: Hadamard product.\"\"\"\n    msg = x_j * x_i\n    if edge_attr is not None:\n        msg = msg * edge_attr.view(-1, 1)\n    return msg\n",
+      "score": 0.8436177381290754,
+      "generation": 0,
+      "parent_score": null,
+      "is_seed": true,
+      "function_name": "message_function_v8_hadamard"
+    },
+    {
+      "code": "def message_function_v6_sum(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 6: Sum of source and target.\"\"\"\n    msg = x_j + x_i\n    if edge_attr is not None:\n        msg = msg * edge_attr.view(-1, 1)\n    return msg\n",
+      "score": 0.8406062229593131,
+      "generation": 0,
+      "parent_score": null,
+      "is_seed": true,
+      "function_name": "message_function_v6_sum"
+    },
+    {
+      "code": "def message_function_v7_max(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 7: Element-wise max.\"\"\"\n    msg = torch.maximum(x_j, x_i)\n    if edge_attr is not None:\n        msg = msg * edge_attr.view(-1, 1)\n    return msg\n",
+      "score": 0.8397746047956396,
+      "generation": 0,
+      "parent_score": null,
+      "is_seed": true,
+      "function_name": "message_function_v7_max"
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved message function with attention and non-linear combinations.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    interaction = torch.tanh(diff) * torch.relu(edge_attr.view(-1, 1))\n    return interaction",
+      "score": 0.8056904745400408,
+      "generation": 1,
+      "parent_score": 0.8397746047956396,
+      "is_seed": false,
+      "metadata": {
+        "generation": 3,
+        "parent_score": 0.8397746047956396,
+        "attempt": 1,
+        "timestamp": "2026-02-05T11:45:00.483026"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved message function with attention and non-linear combinations.\"\"\"\n    diff = torch.abs(x_j - x_i)\n    if edge_attr is not None:\n        modulated_diff = diff * edge_attr.view(-1, 1)\n    else:\n        modulated_diff = diff\n    interaction = torch.tanh(modulated_diff) * torch.relu(modulated_diff)\n    return interaction",
+      "score": 0.728376391590186,
+      "generation": 2,
+      "parent_score": 0.8056904745400408,
+      "is_seed": false,
+      "metadata": {
+        "generation": 5,
+        "parent_score": 0.8056904745400408,
+        "attempt": 2,
+        "timestamp": "2026-02-05T11:45:38.699830"
+      }
+    },
+    {
+      "code": "def message_function_v5_gated(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 5: Gate source features by target.\"\"\"\n    gate = torch.sigmoid(x_i)\n    msg = x_j * gate\n    if edge_attr is not None:\n        msg = msg * edge_attr.view(-1, 1)\n    return msg\n",
+      "score": 0.6030944375881653,
+      "generation": 0,
+      "parent_score": null,
+      "is_seed": true,
+      "function_name": "message_function_v5_gated"
+    },
+    {
+      "code": "def message_function_v3_attention(x_j, x_i, edge_attr=None):\n    \"\"\"Seed 3: Dot-product attention between source and target.\"\"\"\n    attn = torch.sum(x_j * x_i, dim=-1, keepdim=True)\n    attn = torch.sigmoid(attn)\n    return x_j * attn\n",
+      "score": 0.5868357845803528,
+      "generation": 0,
+      "parent_score": null,
+      "is_seed": true,
+      "function_name": "message_function_v3_attention"
+    }
+  ],
+  "history": [
+    {
+      "generation": 1,
+      "best_score": 0.865817308770234,
+      "avg_score": 0.7377842989683395,
+      "population_size": 11,
+      "eval_count": 11
+    },
+    {
+      "generation": 2,
+      "best_score": 0.865817308770234,
+      "avg_score": 0.6905840548485745,
+      "population_size": 14,
+      "eval_count": 14
+    },
+    {
+      "generation": 3,
+      "best_score": 0.865817308770234,
+      "avg_score": 0.6716053985573687,
+      "population_size": 17,
+      "eval_count": 17
+    },
+    {
+      "generation": 4,
+      "best_score": 0.865817308770234,
+      "avg_score": 0.6570743705804308,
+      "population_size": 20,
+      "eval_count": 20
+    },
+    {
+      "generation": 5,
+      "best_score": 0.865817308770234,
+      "avg_score": 0.6812361610980956,
+      "population_size": 20,
+      "eval_count": 23
+    }
+  ],
+  "timestamp": "2026-02-05T11:49:13.100474"
+}

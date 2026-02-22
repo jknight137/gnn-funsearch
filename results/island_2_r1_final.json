@@ -1,0 +1,355 @@
+{
+  "island_id": 2,
+  "model_name": "deepseek-r1:7b-qwen-distill-q4_K_M",
+  "seed": 44,
+  "final_generation": 30,
+  "total_evaluations": 302,
+  "best_score": 0.892254734118907,
+  "best_generation": 27,
+  "best_code": "def message_function(x_j, x_i, edge_attr=None):\n    if edge_attr is not None:\n        scaled_diff = (x_j - x_i) * 0.5\n        additive_attn = torch.sigmoid(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        scaled_tanh = tanh_sum * 0.5\n        multiplicative_attn = torch.relu(scaled_tanh)\n    else:\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = torch.sigmoid(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        scaled_tanh = tanh_sum * 1.0\n        multiplicative_attn = torch.relu(scaled_tanh)\n    \n    alpha = 0.6\n    beta = 0.4\n    \n    combined = (x_i +\n                additive_attn * x_j * alpha +\n                multiplicative_attn * tanh_sum * beta)\n    return combined",
+  "top_10": [
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    if edge_attr is not None:\n        scaled_diff = (x_j - x_i) * 0.5\n        additive_attn = torch.sigmoid(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        scaled_tanh = tanh_sum * 0.5\n        multiplicative_attn = torch.relu(scaled_tanh)\n    else:\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = torch.sigmoid(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        scaled_tanh = tanh_sum * 1.0\n        multiplicative_attn = torch.relu(scaled_tanh)\n    \n    alpha = 0.6\n    beta = 0.4\n    \n    combined = (x_i +\n                additive_attn * x_j * alpha +\n                multiplicative_attn * tanh_sum * beta)\n    return combined",
+      "score": 0.892254734118907,
+      "generation": 27,
+      "parent_score": 0.8776734235280138,
+      "is_seed": false,
+      "metadata": {
+        "generation": 263,
+        "parent_score": 0.8776734235280138,
+        "attempt": 2,
+        "timestamp": "2026-02-06T01:27:58.559022"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved GNN message function combining additive and multiplicative interactions with attention modulation.\"\"\"\n    # Compute multiple additive interactions\n    sum_xy = x_j + x_i\n    diff_xy_pos = (x_j - x_i) * 0.1\n    diff_xy_neg = (x_i - x_j) * (-0.1)\n    \n    # Apply non-linear transformations to interactions\n    tanh_sum = torch.tanh(sum_xy)\n    tanh_diff_pos = torch.tanh(diff_xy_pos)\n    tanh_diff_neg = torch.tanh(diff_xy_neg)\n    \n    # Apply learnable weights and attention modulation\n    msg = (tanh_sum * 0.5 + tanh_diff_pos * 0.25 + tanh_diff_neg * 0.25) * (edge_attr.view(-1,1).sigmoid() if edge_attr is not None else 0.5)\n    \n    return msg",
+      "score": 0.8879286861214157,
+      "generation": 12,
+      "parent_score": 0.864201445290139,
+      "is_seed": false,
+      "metadata": {
+        "generation": 115,
+        "parent_score": 0.864201445290139,
+        "attempt": 4,
+        "timestamp": "2026-02-05T23:19:54.541663"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved GNN message function combining additive and multiplicative interactions with attention modulation.\"\"\"\n    if edge_attr is not None:\n        # Compute multiple additive contributions\n        additive1 = (x_j - x_i) * edge_attr\n        additive2 = (x_j + x_i) * edge_attr\n        \n        # Apply different nonlinearities to each contribution\n        additive_attn1 = torch.relu(torch.sigmoid(additive1))\n        additive_attn2 = torch.relu(torch.tanh(additive2))\n        \n        # Combine additive contributions with balanced weights\n        combined_additive = 0.3 * additive_attn1 + 0.7 * additive_attn2\n        \n        # Compute multiplicative interactions using edge attributes scaled by ReLU\n        tanh_sum = torch.tanh(x_j + x_i)\n        multiplicative = tanh_sum * F.relu(edge_attr)\n        \n        # Apply sigmoid to balance contributions\n        multiplicative_attn = F.sigmoid(multiplicative)\n        \n        combined = x_i + 0.5 * (x_j * combined_additive) + 0.25 * (tanh_sum * multiplicative_attn)\n    else:\n        # Default additive and multiplicative contributions with equal scaling\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = F.relu(torch.sigmoid(scaled_diff))\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        multiplicative = tanh_sum * 1.0\n        \n        combined_additive = additive_attn\n        multiplicative_attn = F.relu(torch.sigmoid(multiplicative))\n        \n        combined = x_i + 0.5 * (x_j * combined_additive) + 0.25 * (tanh_sum * multiplicative_attn)\n    \n    return combined",
+      "score": 0.8867594111624025,
+      "generation": 21,
+      "parent_score": 0.8744668887027892,
+      "is_seed": false,
+      "metadata": {
+        "generation": 204,
+        "parent_score": 0.8744668887027892,
+        "attempt": 1,
+        "timestamp": "2026-02-06T00:35:28.908324"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    if edge_attr is not None:\n        # Additive interaction: tanh(x_j + x_i)\n        additive = torch.tanh(x_j + x_i)\n        \n        # Multiplicative attention using ELU activation\n        multiplicative = torch.nn.functional.elu(x_i)\n        \n        # Combine additive and multiplicative terms with learnable parameters\n        alpha_add = 0.6  # Learned weight for additive term\n        alpha_mul = 0.4  # Learned weight for multiplicative term\n        \n        combined_msg = (alpha_add * additive) + (alpha_mul * multiplicative)\n        \n        # Modulate by edge attribute using sigmoid and scale\n        msg = combined_msg * torch.sigmoid(edge_attr.view(-1, 1))\n    else:\n        # Use tanh(x_j + x_i) directly if no edge attributes are present\n        msg = torch.tanh(x_j + x_i)\n    \n    return msg",
+      "score": 0.8867594111624025,
+      "generation": 28,
+      "parent_score": 0.8785452485824251,
+      "is_seed": false,
+      "metadata": {
+        "generation": 280,
+        "parent_score": 0.8785452485824251,
+        "attempt": 1,
+        "timestamp": "2026-02-06T01:41:28.386766"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    if edge_attr is not None:\n        scaled_diff = (x_j - x_i) * F.tanh(edge_attr)\n        additive_attn = F.relu(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        scaled_tanh = tanh_sum * F.sigmoid(edge_attr)\n        multiplicative_attn = F.relu(scaled_tanh)\n    else:\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = F.relu(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        scaled_tanh = tanh_sum * 1.0\n        multiplicative_attn = F.relu(scaled_tanh)\n    \n    alpha_add = 0.4\n    beta_mult = 0.6\n    \n    combined = (x_i +\n                additive_attn * x_j * alpha_add +\n                multiplicative_attn * tanh_sum * beta_mult)\n    return combined",
+      "score": 0.8863097877078346,
+      "generation": 27,
+      "parent_score": 0.8776734235280138,
+      "is_seed": false,
+      "metadata": {
+        "generation": 269,
+        "parent_score": 0.8776734235280138,
+        "attempt": 3,
+        "timestamp": "2026-02-06T01:32:16.936171"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved GNN message function combining additive and multiplicative interactions with attention modulation.\"\"\"\n    if edge_attr is not None:\n        # Use ReLU instead of sigmoid for more flexible scaling\n        scaled_diff = F.relu((x_j - x_i) * 0.25)\n        \n        # Additive attention using tanh\n        additive_attn = torch.tanh(scaled_diff)\n        \n        # Compute multiplicative term with edge attribute modulation\n        tanh_sum = (x_j + x_i).clamp(min=-1, max=1)  # Clamp values to improve stability\n        multiplicative_attn = F.relu(tanh_sum * scaled_diff)\n        \n        # Add third attention term based on node activity similarity\n        activity_similarity = torch.abs(x_j - x_i) / (torch.norm(x_j) + torch.norm(x_i))\n        additive_attn2 = F.relu(activity_similarity * 0.5)\n        \n        # Combine additive terms with learnable weights\n        alpha = torch.sigmoid(torch.relu(0.8 * scaled_diff))  \n        gamma = torch.sigmoid(torch.relu(0.7 * activity_similarity))  \n        combined_additive = (additive_attn * alpha) + (additive_attn2 * gamma)\n        \n        # Compute multiplicative attention with learned scaling\n        beta_base = 1 - alpha\n        delta = torch.sigmoid(torch.relu(activity_similarity))\n        beta = beta_base * delta\n        \n        # Apply gated transformation for message aggregation\n        gate_input = scaled_diff * alpha + (-scaled_diff) * (1 - alpha)\n        gate = torch.sigmoid(gate_input)\n        \n        # Final message construction with enhanced attention terms\n        message = x_i + additive_attn2 * 0.5 * gamma + \\\n                 (tanh_sum * multiplicative_attn) * beta * gate\n    else:\n        # Default balanced interactions without edge attributes\n        scaled_diff = F.relu(0.125 * (x_j - x_i))\n        additive_attn = F.relu(scaled_diff)\n        tanh_sum = torch.tanh(x_j + x_i).clamp(min=-1, max=1)\n        multiplicative_attn = F.relu(tanh_sum) / (F.relu(tanh_sum) + 1e-8)\n        alpha = beta = 0.5\n        \n    # Combine additive and multiplicative contributions\n    return x_i + (additive_attn * alpha) + (tanh_sum * multiplicative_attn) * beta",
+      "score": 0.8855423380016986,
+      "generation": 30,
+      "parent_score": 0.8800081468022132,
+      "is_seed": false,
+      "metadata": {
+        "generation": 297,
+        "parent_score": 0.8800081468022132,
+        "attempt": 1,
+        "timestamp": "2026-02-06T01:56:24.017959"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    if edge_attr is not None:\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = F.sigmoid(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        scaled_tanh = tanh_sum * 2.0\n        multiplicative_attn = F.sigmoid(scaled_tanh)\n    else:\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = F.sigmoid(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        scaled_tanh = tanh_sum * 2.0\n        multiplicative_attn = F.sigmoid(scaled_tanh)\n\n    alpha, beta = 0.5, 0.6\n    combined = x_i + (x_j * additive_attn) * alpha + (tanh_sum * multiplicative_attn) * beta\n    \n    return combined",
+      "score": 0.8851745427881014,
+      "generation": 20,
+      "parent_score": 0.8730742755359421,
+      "is_seed": false,
+      "metadata": {
+        "generation": 191,
+        "parent_score": 0.8730742755359421,
+        "attempt": 2,
+        "timestamp": "2026-02-06T00:24:02.391433"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved GNN message function combining additive and multiplicative interactions with adaptive attention modulation.\"\"\"\n    \n    if edge_attr is not None:\n        # Additive Attention\n        scaled_diff = (x_j - x_i) * torch.sigmoid(edge_attr)\n        additive_attn = F.relu(scaled_diff)\n        \n        # Multiplicative Attention using tanh transformation\n        tanh_sum = torch.tanh(x_j + x_i)\n        transformed_tanh = tanh_sum * torch.exp(-torch.abs(tanh_sum))\n        multiplicative_attn = F.relu(transformed_tanh)\n    else:\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = F.relu(scaled_diff)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        transformed_tanh = tanh_sum * torch.exp(-torch.abs(tanh_sum))\n        multiplicative_attn = F.relu(transformed_tanh)\n    \n    # Learnable parameters for attention combination\n    alpha = 0.6\n    beta = 0.4\n    \n    combined = (x_i + \n                (additive_attn * x_j) * alpha +\n                (multiplicative_attn * tanh_sum) * beta)\n    \n    return combined",
+      "score": 0.8835532156485146,
+      "generation": 26,
+      "parent_score": 0.8773534520250642,
+      "is_seed": false,
+      "metadata": {
+        "generation": 254,
+        "parent_score": 0.8773534520250642,
+        "attempt": 3,
+        "timestamp": "2026-02-06T01:20:07.345675"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    if edge_attr is not None:\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = F.relu(scaled_diff)\n        \n        mul_input = torch.sum(x_j * edge_attr, dim=1, keepdim=True)\n        tanh_mul = torch.tanh(mul_input)\n        multiplicative_attn = F.sigmoid(tanh_mul) * x_i\n    else:\n        scaled_diff = (x_j - x_i) * 1.0\n        additive_attn = F.relu(scaled_diff)\n        \n        multiplicative_attn = None\n    \n    alpha = 0.5\n    beta = 0.25\n    \n    combined = x_i + additive_attn * x_j * alpha\n    if multiplicative_attn is not None:\n        combined += multiplicative_attn * beta\n    return combined",
+      "score": 0.8833857230538187,
+      "generation": 27,
+      "parent_score": 0.8776734235280138,
+      "is_seed": false,
+      "metadata": {
+        "generation": 270,
+        "parent_score": 0.8776734235280138,
+        "attempt": 1,
+        "timestamp": "2026-02-06T01:32:53.705700"
+      }
+    },
+    {
+      "code": "def message_function(x_j, x_i, edge_attr=None):\n    \"\"\"Improved GNN message function combining additive and multiplicative interactions with attention modulation.\"\"\"\n    if edge_attr is not None:\n        scaled_diff = (x_j - x_i) * torch.sigmoid(edge_attr)\n        additive_attn = F.relu(scaled_diff) / (F.relu(scaled_diff) + 1e-8)\n        \n        tanh_sum = torch.tanh(x_j + x_i)\n        multiplicative_attn = F.relu(tanh_sum * scaled_diff) / (F.relu(tanh_sum * scaled_diff) + 1e-8)\n        \n        edge_influence = torch.relu(torch.abs(edge_attr))\n        additive_attn2 = F.relu(x_i * edge_influence) / (F.relu(x_i * edge_influence) + 1e-8)\n        \n        alpha_base = torch.sigmoid(torch.relu(scaled_diff)) * 0.5 + 0.5\n        \n        gamma = torch.sigmoid(torch.relu(alpha_base * 2 - 1)) * 0.5 + 0.5\n        \n        combined_additive = additive_attn * alpha_base + additive_attn2 * gamma\n        beta = torch.sigmoid(torch.relu(alpha_base)) * 0.5 + 0.5\n        \n        gate = torch.sigmoid(scaled_diff) * alpha_base + (1 - scaled_diff.abs()) * (1 - alpha_base)\n        \n        message = x_i + x_j * combined_additive * alpha_base + tanh_sum * multiplicative_attn * beta * gate\n    else:\n        additive_attn = F.relu(x_j - x_i) / (F.relu(x_j - x_i) + 1e-8)\n        tanh_sum = torch.tanh(x_j + x_i)\n        multiplicative_attn = F.relu(tanh_sum) / (F.relu(tanh_sum) + 1e-8)\n        \n        alpha_base = 0.5\n        beta = 0.5\n        \n    alpha = torch.clamp(alpha_base, min=0, max=1)\n    beta = torch.clamp(beta, min=0, max=1)\n    \n    return x_i + (x_j * additive_attn) * alpha + (tanh_sum * multiplicative_attn) * beta",
+      "score": 0.8822221297107983,
+      "generation": 30,
+      "parent_score": 0.8800081468022132,
+      "is_seed": false,
+      "metadata": {
+        "generation": 291,
+        "parent_score": 0.8800081468022132,
+        "attempt": 2,
+        "timestamp": "2026-02-06T01:50:56.023093"
+      }
+    }
+  ],
+  "history": [
+    {
+      "generation": 1,
+      "best_score": 0.8686343906996162,
+      "avg_score": 0.689422145000004,
+      "population_size": 18,
+      "eval_count": 18
+    },
+    {
+      "generation": 2,
+      "best_score": 0.8690118429960759,
+      "avg_score": 0.7950420562715091,
+      "population_size": 20,
+      "eval_count": 28
+    },
+    {
+      "generation": 3,
+      "best_score": 0.8690118429960759,
+      "avg_score": 0.8390626234599112,
+      "population_size": 20,
+      "eval_count": 38
+    },
+    {
+      "generation": 4,
+      "best_score": 0.8753668313803273,
+      "avg_score": 0.8504213350678897,
+      "population_size": 20,
+      "eval_count": 48
+    },
+    {
+      "generation": 5,
+      "best_score": 0.8768730768809659,
+      "avg_score": 0.8549478647413149,
+      "population_size": 20,
+      "eval_count": 57
+    },
+    {
+      "generation": 6,
+      "best_score": 0.8768730768809659,
+      "avg_score": 0.8602366679383314,
+      "population_size": 20,
+      "eval_count": 67
+    },
+    {
+      "generation": 7,
+      "best_score": 0.8768730768809659,
+      "avg_score": 0.8619457266753576,
+      "population_size": 20,
+      "eval_count": 77
+    },
+    {
+      "generation": 8,
+      "best_score": 0.8768730768809659,
+      "avg_score": 0.8627499649609973,
+      "population_size": 20,
+      "eval_count": 86
+    },
+    {
+      "generation": 9,
+      "best_score": 0.8805150166254497,
+      "avg_score": 0.8658561313393223,
+      "population_size": 20,
+      "eval_count": 96
+    },
+    {
+      "generation": 10,
+      "best_score": 0.8805150166254497,
+      "avg_score": 0.8670201529028692,
+      "population_size": 20,
+      "eval_count": 106
+    },
+    {
+      "generation": 11,
+      "best_score": 0.8805150166254497,
+      "avg_score": 0.8681813190381064,
+      "population_size": 20,
+      "eval_count": 116
+    },
+    {
+      "generation": 12,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.870222728399391,
+      "population_size": 20,
+      "eval_count": 124
+    },
+    {
+      "generation": 13,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8704319951824102,
+      "population_size": 20,
+      "eval_count": 134
+    },
+    {
+      "generation": 14,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8715785969710976,
+      "population_size": 20,
+      "eval_count": 144
+    },
+    {
+      "generation": 15,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.872424781416026,
+      "population_size": 20,
+      "eval_count": 154
+    },
+    {
+      "generation": 16,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.872424781416026,
+      "population_size": 20,
+      "eval_count": 164
+    },
+    {
+      "generation": 17,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8729789983480817,
+      "population_size": 20,
+      "eval_count": 174
+    },
+    {
+      "generation": 18,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8734859309166566,
+      "population_size": 20,
+      "eval_count": 184
+    },
+    {
+      "generation": 19,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8746093029448433,
+      "population_size": 20,
+      "eval_count": 194
+    },
+    {
+      "generation": 20,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8766584324663358,
+      "population_size": 20,
+      "eval_count": 204
+    },
+    {
+      "generation": 21,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8785406491806936,
+      "population_size": 20,
+      "eval_count": 214
+    },
+    {
+      "generation": 22,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8786695929232149,
+      "population_size": 20,
+      "eval_count": 223
+    },
+    {
+      "generation": 23,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8789032494648265,
+      "population_size": 20,
+      "eval_count": 233
+    },
+    {
+      "generation": 24,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8792413495731625,
+      "population_size": 20,
+      "eval_count": 242
+    },
+    {
+      "generation": 25,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8795334375685158,
+      "population_size": 20,
+      "eval_count": 252
+    },
+    {
+      "generation": 26,
+      "best_score": 0.8879286861214157,
+      "avg_score": 0.8799566043530703,
+      "population_size": 20,
+      "eval_count": 262
+    },
+    {
+      "generation": 27,
+      "best_score": 0.892254734118907,
+      "avg_score": 0.8815659802799549,
+      "population_size": 20,
+      "eval_count": 272
+    },
+    {
+      "generation": 28,
+      "best_score": 0.892254734118907,
+      "avg_score": 0.882074572065694,
+      "population_size": 20,
+      "eval_count": 282
+    },
+    {
+      "generation": 29,
+      "best_score": 0.892254734118907,
+      "avg_score": 0.8823640603006139,
+      "population_size": 20,
+      "eval_count": 292
+    },
+    {
+      "generation": 30,
+      "best_score": 0.892254734118907,
+      "avg_score": 0.8833848847395587,
+      "population_size": 20,
+      "eval_count": 302
+    }
+  ],
+  "timestamp": "2026-02-06T01:59:53.266169"
+}
